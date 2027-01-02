@@ -1,539 +1,159 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b20">
-  <meta name="description" content="Our Kingdom's Power is developing a regional model for resilient energy, land reclamation, food security, housing, and hands-on trade education in East Tennessee.">
-  <title>Our Kingdom's Power | Regional Infrastructure &amp; Community Abundance</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #17272b;
-      --muted: #596a6d;
-      --paper: #f5f4ed;
-      --surface: #fffefa;
-      --forest: #164b3c;
-      --forest-dark: #10392f;
-      --lime: #d3ef8b;
-      --line: #dce2d8;
-      --gold: #cf9a43;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 4px;
-    }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--forest);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .topbar {
-      background: #101b20;
-      color: #e8eee8;
-      font-size: .78rem;
-    }
-    .topbar-inner {
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      flex-wrap: wrap;
-    }
-    .topbar p { margin: 0; }
-    .topbar strong { color: var(--lime); font-weight: 700; }
-    header {
-      position: relative;
-      z-index: 1;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 1.18rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--forest);
-      color: var(--lime);
-      font-family: var(--sans);
-      font-size: .88rem;
-      font-weight: 800;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 23px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: .84rem;
-      font-weight: 650;
-    }
-    .nav-links a { text-decoration: none; }
-    .nav-links a:hover { color: var(--forest); }
-    .hero {
-      overflow: hidden;
-      position: relative;
-      padding: clamp(70px, 11vw, 136px) 0 92px;
-      background:
-        radial-gradient(ellipse at 86% 16%, rgba(211, 239, 139, .18), transparent 30%),
-        linear-gradient(116deg, #102d2c 4%, #174e3f 58%, #1c5845 100%);
-      color: #f7f8ef;
-    }
-    .hero::after {
-      position: absolute;
-      right: -120px;
-      bottom: -335px;
-      width: 640px;
-      height: 640px;
-      border: 1px solid rgba(211, 239, 139, .15);
-      border-radius: 50%;
-      box-shadow: 0 0 0 40px rgba(211, 239, 139, .035), 0 0 0 90px rgba(211, 239, 139, .025);
-      content: "";
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 1; max-width: 840px; }
-    .hero .eyebrow { color: var(--lime); }
-    h1, h2, h3, p { overflow-wrap: anywhere; }
-    h1 {
-      max-width: 900px;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(2.7rem, 7vw, 5.7rem);
-      font-weight: 500;
-      letter-spacing: -.055em;
-      line-height: 1.02;
-    }
-    .hero-deck {
-      max-width: 770px;
-      margin: 26px 0 0;
-      color: #d8e6db;
-      font-size: clamp(1.05rem, 2vw, 1.28rem);
-      line-height: 1.7;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
-    .button {
-      display: inline-flex;
-      min-height: 52px;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border: 1px solid transparent;
-      border-radius: 4px;
-      background: var(--lime);
-      color: #14251e;
-      font-size: .9rem;
-      font-weight: 800;
-      text-align: center;
-      text-decoration: none;
-      transition: transform .18s ease, background .18s ease;
-    }
-    .button:hover { transform: translateY(-2px); background: #e2f5b0; }
-    .button-quiet {
-      border-color: rgba(255,255,255,.35);
-      background: transparent;
-      color: white;
-    }
-    .button-quiet:hover { background: rgba(255,255,255,.1); }
-    .hero-note { max-width: 630px; margin: 22px 0 0; color: #c4d5ca; font-size: .83rem; }
-    .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 64px;
-      border: 1px solid rgba(255,255,255,.2);
-      background: rgba(255,255,255,.2);
-    }
-    .hero-fact { padding: 19px 22px; background: rgba(16, 45, 44, .7); }
-    .hero-fact strong { display: block; color: var(--lime); font-size: 1.22rem; }
-    .hero-fact span { color: #d1dfd5; font-size: .8rem; }
-    main section { padding: clamp(64px, 9vw, 104px) 0; }
-    .section-heading { max-width: 740px; margin-bottom: 38px; }
-    h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.25rem);
-      font-weight: 500;
-      letter-spacing: -.04em;
-      line-height: 1.1;
-    }
-    .section-intro { max-width: 700px; margin: 16px 0 0; color: var(--muted); font-size: 1.02rem; }
-    .mission { background: var(--surface); }
-    .mission-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 8vw, 100px); align-items: start; }
-    .mission-copy p { margin: 20px 0 0; color: var(--muted); font-size: 1.05rem; }
-    .mission-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat {
-      min-height: 140px;
-      padding: 21px;
-      border: 1px solid var(--line);
-      background: #f8f8f2;
-    }
-    .stat strong { display: block; color: var(--forest); font-family: var(--serif); font-size: 2rem; line-height: 1.1; }
-    .stat span { display: block; margin-top: 9px; color: var(--muted); font-size: .83rem; }
-    .concept-note {
-      margin-top: 28px;
-      padding: 17px 20px;
-      border-left: 3px solid var(--gold);
-      background: #f6f0e2;
-      color: #4b5148;
-      font-size: .86rem;
-    }
-    .concept-note strong { color: var(--ink); }
-    .architecture { background: #edf0e8; }
-    .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .panel {
-      padding: clamp(23px, 4vw, 36px);
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .panel-label {
-      display: inline-block;
-      margin-bottom: 17px;
-      padding: 5px 9px;
-      background: #e7f0dc;
-      color: var(--forest-dark);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    h3 { margin: 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
-    .panel p { color: var(--muted); font-size: .91rem; }
-    .spec-list { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
-    .spec-list li { position: relative; padding-left: 19px; color: #405255; font-size: .88rem; }
-    .spec-list li::before { position: absolute; top: .68em; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); content: ""; }
-    .loop-panel { margin-top: 18px; background: var(--forest-dark); color: #f4f4e9; }
-    .loop-panel h3 { color: white; }
-    .loop-panel .panel-label { background: rgba(211,239,139,.14); color: var(--lime); }
-    .loop-panel p, .loop-panel .spec-list li { color: #d3e1d7; }
-    .loop-panel .spec-list { grid-template-columns: 1fr 1fr; column-gap: 28px; }
-    .loop-panel .spec-list li::before { background: var(--lime); }
-    .systems { background: var(--surface); }
-    .system-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .system-card { padding: 25px; border-top: 3px solid var(--forest); background: #f5f6ef; }
-    .system-card p { margin: 12px 0 0; color: var(--muted); font-size: .91rem; }
-    .system-card h3 { font-size: 1.35rem; }
-    .hub { background: #e9eee5; }
-    .hub-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; align-items: stretch; }
-    .housing-card, .school-card { padding: clamp(24px, 4vw, 38px); }
-    .housing-card { background: #fffefa; border: 1px solid var(--line); }
-    .housing-card p, .school-card p { color: var(--muted); font-size: .92rem; }
-    .housing-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .housing-tags span { padding: 7px 10px; border: 1px solid var(--line); background: #f8f8f2; font-size: .76rem; font-weight: 700; }
-    .school-card { background: #dce9d5; }
-    .school-card .eyebrow { margin-bottom: 10px; }
-    .school-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
-    .school-number { padding: 14px 10px; background: rgba(255,255,255,.7); }
-    .school-number strong { display: block; color: var(--forest-dark); font-size: 1.22rem; }
-    .school-number span { color: #51625a; font-size: .71rem; line-height: 1.4; }
-    .roadmap { background: #fffefa; }
-    .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 44px; }
-    .phase { position: relative; padding: 21px 19px 0 0; border-top: 1px solid #9fae9f; }
-    .phase::before { position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--forest); content: ""; }
-    .phase-number { display: block; margin-bottom: 11px; color: var(--forest); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .phase h3 { font-size: 1.2rem; }
-    .phase p { max-width: 240px; color: var(--muted); font-size: .83rem; }
-    .partnership { margin-top: 55px; padding: clamp(25px, 4vw, 38px); background: #f0f3eb; }
-    .partnership p { max-width: 800px; color: var(--muted); }
-    .partner-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
-    .partner-list span { padding: 8px 11px; border: 1px solid #d5dfd1; background: #fffefa; font-size: .8rem; font-weight: 700; }
-    .contact {
-      padding: 76px 0;
-      background: #102d2c;
-      color: white;
-    }
-    .contact-grid { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
-    .contact .eyebrow { color: var(--lime); }
-    .contact h2 { max-width: 610px; }
-    .contact p { margin: 14px 0 0; color: #d0ded4; }
-    footer { padding: 22px 0; background: #0c2020; color: #c4d2c8; font-size: .75rem; }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 25px; }
-    footer p { margin: 0; }
-    @media (max-width: 760px) {
-      .nav { min-height: 68px; flex-wrap: wrap; padding-block: 14px; }
-      .nav-links { width: 100%; overflow-x: auto; gap: 19px; padding-bottom: 2px; font-size: .78rem; }
-      .nav-links li { flex: 0 0 auto; }
-      .hero { padding-top: 70px; }
-      .hero-facts { grid-template-columns: 1fr; margin-top: 44px; }
-      .hero-fact { padding: 14px 17px; }
-      .mission-grid, .track-grid, .hub-grid { grid-template-columns: 1fr; }
-      .mission-stats { grid-template-columns: 1fr 1fr; }
-      .loop-panel .spec-list { grid-template-columns: 1fr; }
-      .phases { grid-template-columns: 1fr 1fr; row-gap: 25px; }
-      .contact-grid { align-items: start; flex-direction: column; }
-    }
-    @media (max-width: 500px) {
-      .wrap { width: min(100% - 30px, 1120px); }
-      .topbar-inner { padding-block: 8px; }
-      .mission-stats, .system-grid { grid-template-columns: 1fr; }
-      .stat { min-height: 0; }
-      .school-numbers { grid-template-columns: 1fr; }
-      .school-number { display: flex; align-items: baseline; gap: 9px; }
-      .phases { grid-template-columns: 1fr; gap: 21px; }
-      .phase { padding-right: 0; }
-      .phase p { max-width: 100%; }
-      .button { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <p>East Tennessee · Jonesborough &amp; Limestone</p>
-      <p>Founder: <strong>Joshua Hugh Gray</strong> &nbsp;·&nbsp; UEI <strong>T1WQEK9BHGL3</strong> &nbsp;·&nbsp; CAGE <strong>1ESZ0</strong></p>
-    </div>
-  </div>
-  <header>
-    <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">OK</span> Our Kingdom's Power</a>
-      <ul class="nav-links">
-        <li><a href="#mission">Mission</a></li>
-        <li><a href="#architecture">Engineering</a></li>
-        <li><a href="#systems">Food &amp; reclamation</a></li>
-        <li><a href="#community">Community &amp; school</a></li>
-        <li><a href="#roadmap">Roadmap</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-content">
-        <p class="eyebrow">Regional infrastructure · East Tennessee</p>
-        <h1 id="hero-title">Our Kingdom's Power</h1>
-        <p class="hero-deck">Self-Sustaining Infrastructure, Closed-Loop Energy, Land Reclamation &amp; Community Abundance.</p>
-        <div class="hero-actions">
-          <a class="button" href="https://muse.ai/s/our-kingdoms-website-rq73w2xdsv2xj/JbrkvWVOuphTosF_jV1m4Ot-B3X1tXPZBo0HTlbLwQ0" target="_blank" rel="noopener noreferrer">Open Interactive Site Preview <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href="#roadmap">Explore the roadmap</a>
-        </div>
-        <p class="hero-note">A regional vision connecting energy, water, food, housing, material recovery, and practical education through phased site validation and partnerships.</p>
-        <div class="hero-facts" aria-label="Organization at a glance">
-          <div class="hero-fact"><strong>11–23</strong><span>Core sectors in the integrated model</span></div>
-          <div class="hero-fact"><strong>67%</strong><span>Target reinvestment of post-tax earnings into regional hubs</span></div>
-          <div class="hero-fact"><strong>East Tennessee</strong><span>Initial focus: Limestone and Jonesborough</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="mission" id="mission" aria-labelledby="mission-title">
-      <div class="wrap mission-grid">
-        <div class="mission-copy">
-          <p class="eyebrow">Mission &amp; operating model</p>
-          <h2 id="mission-title">Build resilient systems that serve the places around them.</h2>
-          <p>Our Kingdom's Power aims to implement proven, public-domain engineering across 11 to 23 core sectors to deliver resilient baseload power, clean water, food security, housing, and hands-on trade education. The model targets reinvesting 67% of post-tax earnings into expanding regional hubs.</p>
-          <div class="concept-note"><strong>Development-stage concept:</strong> The dimensions, processes, and milestones shown here describe a proposed proof-of-concept and research program—not completed, independently validated, or currently operating infrastructure. Each phase depends on engineering review, site conditions, permitting, safety analysis, financing, and partner validation.</div>
-        </div>
-        <div class="mission-stats" aria-label="Mission priorities">
-          <div class="stat"><strong>Reliable</strong><span>Resilient baseload energy and utility systems</span></div>
-          <div class="stat"><strong>Closed-loop</strong><span>Water, materials, and organic resource recovery</span></div>
-          <div class="stat"><strong>Regional</strong><span>Connected hubs for jobs, housing, and logistics</span></div>
-          <div class="stat"><strong>Hands-on</strong><span>Trade learning paired with practical projects</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Flagship proof of concept · Limestone &amp; Jonesborough</p>
-          <h2 id="architecture-title">Subsurface &amp; vertical architecture</h2>
-          <p class="section-intro">A dual-track concept pairs a staged structural shaft with a continuously lined deep bore. Design targets are presented for technical study, not as established construction specifications.</p>
-        </div>
-        <div class="track-grid">
-          <article class="panel">
-            <span class="panel-label">Track A · Structural shaft</span>
-            <h3>Deep dig &amp; vertical tower</h3>
-            <p>A proposed vertical structure combines above-grade access and subsurface work in a staged, serviceable arrangement.</p>
-            <ul class="spec-list">
-              <li>88' × 188' footprint, rising 1,988 ft above grade and extending 1,988 ft below grade.</li>
-              <li>11 modular stages separated by approximately 23'10" mechanical transfer decks.</li>
-              <li>Outer 22'11" ramp roadway supported on wind-turbine poles and bases.</li>
-              <li>Solar exo-skins with staggered wind and steam turbine arrays.</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <span class="panel-label">Track B · Deep bore R&amp;D</span>
-            <h3>In-place printed steam chimney</h3>
-            <p>A proposed thermal-shock water-drop auger and additive liner system is intended to explore continuous bore construction without cross-cutting or drill-string pullout.</p>
-            <ul class="spec-list">
-              <li>99'11" rotating auger head with indexed multi-channel rotary manifold and counter-rotating tangential nozzles.</li>
-              <li>Integrated printheads for a graded titanium-tungsten, gemstone-composite (“allstone”), and 11/11 multi-ply elastomeric liner.</li>
-              <li>Concept converts an 11'11" central extraction core into a permanent geothermal steam chimney.</li>
-              <li>Long-range research milestone: toward an 11.88-mile bore, subject to staged feasibility and validation.</li>
-            </ul>
-          </article>
-        </div>
-        <article class="panel loop-panel">
-          <span class="panel-label">Water, power &amp; materials recovery</span>
-          <h3>Two-stage hydro-thermal &amp; sluice recovery loop</h3>
-          <p>Water circulation, power recovery, and material separation are envisioned as linked loops, with dedicated process-water handling and thermal isolation.</p>
-          <ul class="spec-list">
-            <li>11 elevated Olympic-sized water basins on titanium-tungsten framing at the 1,988-ft deck, envisioned for public water-park use and static hydrostatic feed.</li>
-            <li>Falling-water drop turbines in the vertical shaft plus pre-nozzle hydraulic-drive turbines at the rotary manifold.</li>
-            <li>Staged vertical sluice-box stations to recover heavy minerals and aggregate fines from central slurry lift while clarifying and recycling process water.</li>
-            <li>Concept includes isolated platinum-rod hydrolysis chambers, diamond thermal-transfer veins, and soapstone thermal shields.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="systems" id="systems" aria-labelledby="systems-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Closed-loop food &amp; zero-waste reclamation</p>
-          <h2 id="systems-title">Make useful connections between land, food, and materials.</h2>
-          <p class="section-intro">The hub concept combines controlled growing, food recovery, habitat stewardship, and resource reclamation—with water, emissions, and safety requirements evaluated at each site.</p>
-        </div>
-        <div class="system-grid">
-          <article class="system-card">
-            <h3>Growing systems &amp; habitat</h3>
-            <p>High-coverage (89%) vertical hydroponic grow rooms, indoor rivers, 0.88-acre fish hatcheries, beehives, 11-fruit multi-grafted orchards with 11 grapevine varieties, and timberland intended to coexist with livestock and wildlife.</p>
-          </article>
-          <article class="system-card">
-            <h3>Cold chain &amp; food rescue</h3>
-            <p>Underground ammonia-water freeze-wall walkout/pull-out freezers with meat-processing bays, paired with earth-tube HVAC routing condensation directly to crops. Three-times-daily restaurant and grocery food-rescue operations would use heated transport, vacuum-sealing, and flash-freezing.</p>
-          </article>
-          <article class="system-card">
-            <h3>Mine &amp; landfill reclamation</h3>
-            <p>Proposed reclamation of abandoned mine shafts and landfills converts methane, wood chips, and waste through pyrolysis and syngas gasifiers into clean fuel and recoverable carbon streams.</p>
-          </article>
-          <article class="system-card">
-            <h3>Recovered materials</h3>
-            <p>Conceptual downstream uses include carbons for synthetic diamond, corundum, and alloy production; man-made granite; and metals recovered through sluice processing.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="hub" id="community" aria-labelledby="community-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Community hubs · Our Kingdom School</p>
-          <h2 id="community-title">Infrastructure should create a place to live, learn, and work.</h2>
-        </div>
-        <div class="hub-grid">
-          <article class="housing-card">
-            <h3>Connected campuses &amp; housing</h3>
-            <p>Integrated campuses are envisioned to combine dedicated worker housing, Section 8 affordable housing, VA housing with in-home care, and rehabilitation quarters alongside 300–500 acre rail/interstate logistics hubs and 1,988-acre mine/timber sites.</p>
-            <div class="housing-tags" aria-label="Campus components">
-              <span>Worker housing</span><span>Affordable housing</span><span>VA housing &amp; care</span><span>Rehabilitation quarters</span><span>Rail &amp; interstate logistics</span>
-            </div>
-          </article>
-          <article class="school-card">
-            <p class="eyebrow">Learn by doing</p>
-            <h3>Our Kingdom School</h3>
-            <p>A trade and technical academy concept starts with 88 courses, including mandatory OSHA and CPR certification, then grows through 88-day train-the-trainer cycles. The proposed wage model allocates 11% to knowledge, 11% to tax, and 11% to room and board.</p>
-            <div class="school-numbers">
-              <div class="school-number"><strong>88</strong><span>initial courses</span></div>
-              <div class="school-number"><strong>+88</strong><span>courses every 6 months</span></div>
-              <div class="school-number"><strong>11,111,988</strong><span>long-range class target across 11-school state networks</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Phased execution &amp; partnerships</p>
-          <h2 id="roadmap-title">Validate locally. Learn. Then scale responsibly.</h2>
-          <p class="section-intro">The rollout is sequential: site readiness and bench-scale evidence come before larger deployments. Expansion is contingent on technical, environmental, regulatory, community, and financial review.</p>
-        </div>
-        <div class="phases" aria-label="Phased rollout">
-          <article class="phase">
-            <span class="phase-number">Phase 01</span>
-            <h3>East Tennessee validation</h3>
-            <p>Site preparation and bench-scale validation in Limestone and Jonesborough.</p>
-          </article>
-          <article class="phase">
-            <span class="phase-number">Phase 02</span>
-            <h3>Border-county pilots</h3>
-            <p>Expand across 11 border counties in Tennessee and Kentucky, with 11 landfills and 11 abandoned mine shafts per state as proposed targets.</p>
-          </article>
-          <article class="phase">
-            <span class="phase-number">Phase 03</span>
-            <h3>Multi-state pilots</h3>
-            <p>Evaluate replicable hub models across 11 pilot states with local partners.</p>
-          </article>
-          <article class="phase">
-            <span class="phase-number">Phase 04</span>
-            <h3>Broader deployment</h3>
-            <p>Scale nationally only as validated designs, financing, and partnerships support expansion.</p>
-          </article>
-        </div>
-        <div class="partnership">
-          <p class="eyebrow">Federal, academic &amp; community collaboration</p>
-          <h3>Implementation project manager &amp; technical partner posture</h3>
-          <p>Our Kingdom's Power is available to collaborate on research and implementation, including physics-informed AI and digital-twin modeling of downhole thermal-shock fracturing and in-place 3D-printed composite liners. Partnership interests include federal, university, state, and tribal energy and reclamation initiatives.</p>
-          <div class="partner-list">
-            <span>DOE Genesis Mission Platform R&amp;D</span>
-            <span>DOE A+STEPS Regional Hubs</span>
-            <span>State &amp; tribal initiatives</span>
-            <span>University research partnerships</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <section class="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">Our Kingdom's Power</p>
-        <h2 id="contact-title">Rooted in East Tennessee. Built through partnership.</h2>
-        <p>Founder: Joshua Hugh Gray · Jonesborough &amp; Limestone, Tennessee</p>
-      </div>
-      <a class="button" href="https://muse.ai/s/our-kingdoms-website-rq73w2xdsv2xj/JbrkvWVOuphTosF_jV1m4Ot-B3X1tXPZBo0HTlbLwQ0" target="_blank" rel="noopener noreferrer">Open Interactive Site Preview <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-  <footer>
-    <div class="wrap footer-inner">
-      <p>Our Kingdom's Power · Founder: Joshua Hugh Gray</p>
-      <p>Active SAM.gov UEI: T1WQEK9BHGL3 · CAGE: 1ESZ0 · Jonesborough &amp; Limestone, TN</p>
-    </div>
-  </footer>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Kingdoms Website — Our Kingdom's Power</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f8f4;color:#14251a;font-size:20px;line-height:1.5}
+header,section,footer{max-width:900px;margin:auto;padding:24px 18px}
+header{text-align:center;padding-top:48px} h1{font-size:44px;line-height:1.1} h2{font-size:32px;margin-top:36px} h3{font-size:24px;margin-top:28px}
+.card,.project{background:#fff;border:2px solid #cfe3d2;border-radius:14px;padding:14px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+button{font-size:22px;padding:14px 28px;border-radius:999px;border:0;background:#1d6b3c;color:#fff;cursor:pointer}
+a{color:#1d6b3c;word-break:break-all} footer{text-align:center;font-size:17px}
+</style></head><body>
+<header>
+<h1>Our Kingdom's Power</h1>
+<p><strong>Implementation Project Manager and Teaming Partner</strong></p>
+<p>Pick one. Or pick them all.</p>
+<p>Schools. Power. Water. Growing. For our kingdoms and our world.</p>
+<button id="listen" onclick="listen()">🔊 Listen</button>
+</header>
+<section><h2>Eleven Ways We Help</h2><div class="grid"><div class="card"><strong>1. Power</strong></div><div class="card"><strong>2. Heating and air</strong></div><div class="card"><strong>3. Water harvesting</strong></div><div class="card"><strong>4. Growing food</strong></div><div class="card"><strong>5. Cold storage</strong></div><div class="card"><strong>6. Animals</strong></div><div class="card"><strong>7. Wildlife</strong></div><div class="card"><strong>8. Fish hatcheries</strong></div><div class="card"><strong>9. Beehives</strong></div><div class="card"><strong>10. Fruit orchards</strong></div><div class="card"><strong>11. Classes and trades</strong></div></div></section>
+<section><h2>Flagship Buildings</h2>
+<p>Two buildings. Each one aims 1,988 feet high and 1,988 feet deep.</p>
+<p>988 feet of the depth goes to water.</p>
+<p>One at 117 Bryant, Limestone, Tennessee.</p>
+<p>One at 321 Bulldog Miller Road, Jonesborough, Tennessee.</p>
+<p>Linked underneath the earth. Rivers on all four walls, every floor.</p>
+<p>Wind turbines and solar grow rooms on top. Orchards, livestock and wildlife all the way up.</p></section>
+<section><h2>Rotary Jets</h2>
+<p>Indexed Multi-Channel Rotary Manifold with Counter-Rotating Tangential Water-Drop Heads.</p>
+<p>Hot and cold stay apart in rings inside the shaft. Each ring feeds one head.</p>
+<p>Heads spin from the water itself. No motor down deep.</p>
+<p>Neighbors spin opposite ways, so the twist cancels out. No jets cross paths.</p>
+<p>99'11" face. 11'11" central core.</p></section>
+<section><h2>Grow Rooms Everywhere</h2>
+<p>Grow rooms everywhere.</p>
+<p>For all the high schools: a grow room 3 to 11 stories high, on the high school side.</p>
+<p>Livestock in it. Wildlife in it. Fish hatcheries in it.</p>
+<p>Fruit orchards in it. Beehives in it too.</p></section>
+<section><h2>All Our Projects — 94 Projects</h2>
+<p>Each project has 11 ways to complete it. Each way is a class too.</p>
+<p>We are growing to 1,988 classes. Each class has 11 trades inside it.</p>
+<h3>Schools and Energy (21)</h3>
+<div class="project"><strong>1. DOE A+STEPS Regional Hub teaming</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>2. 11-state school pipeline</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>3. Pike County Campus Energy and Food Hub pilot</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>4. Knox County Campus Energy and Food Hub pilot</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>5. Zero-cost-share school energy audits and facility upgrades in U.S. Territories</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>6. Earth-tube heating and air for schools</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>7. Solar exoskins and wind on schools</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>8. School-district Letter of Support template</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>9. DOE Genesis Mission water and thermal systems with UT</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>10. EnergyWerx application</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>11. Integrated Multi-Source Clean Energy Infrastructure System</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>12. Power made seven ways</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>13. Battery building</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>14. Windmill walls and shaft batteries</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>15. Wireless power, power without plugs</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>16. Water-run motors and vehicles</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>17. Tribal Energy Sovereignty proposal</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>18. Office of Indian Energy technical assistance</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>19. Beyond the Meter Energy Storage Integration Prize</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>20. Magnet motors</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>21. Gasifiers</strong><br>11 ways to complete it. Each way is a class too.</div>
+<h3>Water (8)</h3>
+<div class="project"><strong>22. Closed-loop water-drop cascades and wall rivers</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>23. Giant auger water lift and upper reservoir tanks</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>24. Splash-mist irrigation</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>25. Water harvesting in roof grow rooms</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>26. Boiling-water thermal column</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>27. Olympic-pool water system and 11.88-acre water battery tanks</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>28. Resource Capture and Water Stewardship</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>29. Rotary water-drop jet heads and sluice-box jet heads</strong><br>11 ways to complete it. Each way is a class too.</div>
+<h3>Land and Mines (15)</h3>
+<div class="project"><strong>30. East Tennessee Abandoned Mine Land redevelopment</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>31. 22 candidate mine and landfill sites in East TN and Southeast Kentucky</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>32. Bumpus Cove redevelopment</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>33. AMLER grant project Kentucky</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>34. Autonomous Remediation Pilot Program</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>35. Landfill mining</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>36. Mine-shaft and landfill enclosure buildings</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>37. Food-rescue buildings</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>38. Washington County delinquent tax records</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>39. Campbell County delinquent tax records</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>40. Regional Infrastructure Pilot Tennessee</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>41. State infrastructure proposals across many states</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>42. Quartz mines Montana</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>43. Yogo sapphire mine Montana</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>44. Pre-1982 abandoned mineshaft GPS inventory</strong><br>11 ways to complete it. Each way is a class too.</div>
+<h3>Food and Growing (8)</h3>
+<div class="project"><strong>45. Roof grow rooms three stories on high schools</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>46. Walk-in cold storage and flame-to-ice freezer walls</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>47. Cascading Hydro-Agricultural and Energy Core hub blueprint</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>48. Grow rooms and livestock in most buildings with wildlife rings</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>49. Kingdom&#x27;s Orchard</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>50. Clothes making from grown and raised materials</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>51. USDA rural infrastructure collaboration</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>52. Infrastructure and Food Security partnership</strong><br>11 ways to complete it. Each way is a class too.</div>
+<h3>Partnership Ideas We Are Reaching Out On — not confirmed partners (20)</h3>
+<div class="project"><strong>53. Amazon logistics partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>54. Tesla partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>55. Google enterprise partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>56. Boston Dynamics robotics partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>57. KUKA robotics partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>58. Fanuc robotics partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>59. Caterpillar Project 1988 alliance idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>60. Bobcat partner program idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>61. John Deere equipment partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>62. Husqvarna equipment partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>63. Global Infrastructure Unification Alliance Project 1988</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>64. Phase 1 anchor sites, equipment duplication and training</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>65. 11-person crews, autonomous and human crews</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>66. Master Capability Statement and master blueprint</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>67. SAM.gov and SBA contracting readiness</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>68. Alpha Grid infrastructure, manufacturing and workforce grant idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>69. Jobber Grants application</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>70. Project Sector 1 Autonomous Fleet Partnership idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>71. Kentucky state vendor registration</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>72. Tennessee State Vendor Registration</strong><br>11 ways to complete it. Each way is a class too.</div>
+<h3>Flagship and Designs (22)</h3>
+<div class="project"><strong>73. Project 1988 tower vision</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>74. 23 sectors worldwide grid idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>75. 1,188-acre footprint with 11.88-acre water tanks and 1,988 businesses idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>76. 96&#x27;11&quot; bore machine, 88-ft roads, rings around the world idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>77. 3D-printed stone and carbon-dust buildings</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>78. Stone growing diamond, ruby and sapphire columns</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>79. 88 stones, 11 metals, 11 rubbers, epoxy, polymer, silicone and alloy making</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>80. Gold, silver and platinum dust in stone layers</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>81. Diamond lattice pillars in walls every 88 ft</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>82. Sovereign diamond suit idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>83. Space platforms for diamond making and asteroid mining idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>84. Foundations as antennas, free internet and phone network idea</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>85. Chariots taxi service, kingdoms packaging, sawmills, steel, rubber and epoxy making</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>86. Master Implementation and Action Roadmap</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>87. HeroX Technical Blueprint submission</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>88. Critical Materials Innovation Hub interest</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>89. Modular Resource Recovery and Infrastructure Network</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>90. Industrial Transformation and Land Redevelopment Kentucky</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>91. Necessities free for everyone, unite the world mission</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>92. Project Sector 1 Hardware and Material Synthesis Pillar</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>93. Project Sector 1 Social and Residential Pillar</strong><br>11 ways to complete it. Each way is a class too.</div>
+<div class="project"><strong>94. 11-Sector Infrastructure and AI Hierarchy</strong><br>11 ways to complete it. Each way is a class too.</div>
+</section>
+<section><h2>Contact</h2>
+<p>Joshua Hugh Gray, Our Kingdom's Power, Jonesborough, Tennessee.</p>
+<p>Email: <a href="mailto:11111988kingdoms@gmail.com">11111988kingdoms@gmail.com</a></p></section>
+<footer><p>Our Kingdom's Power — Implementation Project Manager and Teaming Partner</p>
+<p>SAM.gov UEI: T1WQEK9BHGL3 &nbsp;|&nbsp; CAGE: 1ESZ0</p></footer>
+<script>
+let speaking=false;
+function listen(){
+  if(speaking){speechSynthesis.cancel();speaking=false;document.getElementById('listen').textContent='🔊 Listen';return;}
+  const text=document.body.innerText.replace('🔊 Listen','');
+  const u=new SpeechSynthesisUtterance(text);u.rate=0.95;
+  u.onend=()=>{speaking=false;document.getElementById('listen').textContent='🔊 Listen';};
+  speaking=true;document.getElementById('listen').textContent='⏹ Stop';
+  speechSynthesis.speak(u);
+}
+</script></body></html>
